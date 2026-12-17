@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 
 // Fastest Log Secret Redactor: Mask PII & Keys.
+// Entrypoint is main.ts (Node 22 type stripping);
+// the code is plain JavaScript, valid TypeScript.
 // Free entry ($0.00 verified on detail + API),
 // $2 / 3 places, final 2026-12-20 13:00 WIB.
 // Contract: raw log text in /input/<id>.in,
@@ -35,6 +37,8 @@ import fs from 'node:fs';
 // none of those triggers for later passes except
 // digits inside '[CARD]' itself, which is final.
 
+// Patterns compiled once at module load; the /g
+// lastIndex resets on every String.replace call.
 const KEY = /(sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const CARD = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
